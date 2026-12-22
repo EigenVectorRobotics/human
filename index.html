@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUMAN project page (edits)</title>
+<meta name="claude:search" content="A research-style project page for HUMAN, an agentic framework that lets an off-the-shelf Unitree G1 humanoid navigate through multiple floors in human spaces, starting with riding an elevator on its own, with no task-specific training, no wrist camera, and new skills such as stairs easy to add. Overview with key features, method as a neuro-symbolic agent (LLM orchestrator writing a behavior tree, recovery agent, onboard skills for button grounding, pressing, localization and navigation), success rates, what mattered and failure causes, limitations, BibTeX. Light layout: frosted white cards, slate text, category-coloured chips, HarmonyOS Sans.">
+<style>
+@font-face{font-family:"HarmonyOS Sans";src:url(fonts/HarmonyOS_Sans_Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans";src:url(fonts/HarmonyOS_Sans_Medium.ttf) format("truetype");font-weight:500 600;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans";src:url(fonts/HarmonyOS_Sans_Bold.ttf) format("truetype");font-weight:700 800;font-display:swap}
+:root{color-scheme:light;--bg:#ffffff;--band:#F8FAFC;--sub:#F1F5F9;--ink:#0F172A;--mut:#475569;--faint:#94A3B8;--line:#E2E8F0;--g:#16A34A;--o:#EA580C;--nav:#3B82F6;--per:#8B5CF6;--man:#EC4899;--elv:#14B8A6;--agt:#F97316;--glass:rgba(255,255,255,.88);--gb:rgba(15,23,42,.10);--shadow:0 8px 28px rgba(15,23,42,.14);--mono:"HarmonyOS Sans",system-ui,sans-serif;--code:ui-monospace,Menlo,monospace;--body:"HarmonyOS Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+img,video{max-width:100%;display:block}
+figure{margin:0}
+a{color:var(--g)}
+h1,h2,h3{font-family:var(--mono);line-height:1.08;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,44px);max-width:20ch}
+h3{font-size:20px}
+p{margin:0}
+.w{max-width:1200px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.alt{background:var(--band)}
+.lead{font-size:19px;color:var(--mut);max-width:62ch;margin-top:14px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:22px;align-items:center;height:60px;overflow-x:auto;white-space:nowrap}
+nav b{font-family:var(--mono);font-size:18px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;flex:none}
+nav a:hover{color:var(--g)}
+.hero{padding-top:clamp(36px,6vw,72px)}
+.hero h1{font-size:clamp(44px,8vw,92px)}
+.hero h1 span{color:var(--g)}
+.sub{font-family:var(--mono);font-size:clamp(15px,1.8vw,19px);color:var(--mut);margin-top:10px}
+.pitch{font-size:clamp(19px,2.2vw,24px);max-width:40ch;margin-top:22px;line-height:1.4}
+.authors{margin-top:22px;font-size:17px}
+.authors .aff{color:var(--mut);font-size:15px;margin-top:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:600 15px var(--body)}
+.btn.off{background:var(--band);color:var(--mut);border:1px solid var(--line);cursor:default}
+.herovid{margin-top:34px;border-radius:18px;overflow:hidden;background:#0d1216;aspect-ratio:16/9}
+.herovid video{width:100%;height:100%;object-fit:cover}
+.stats+.herovid{margin-top:40px}
+.cap{font-size:14px;color:var(--mut);margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:28px}
+.stat{background:var(--bg);padding:22px}
+.stat b{display:block;font:800 clamp(34px,4vw,46px)/1 var(--mono);color:var(--g)}
+.stat span{display:block;margin-top:8px;font-size:15px;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);align-items:start;margin-top:36px}
+.media{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0d1216}
+.media.light{background:#fff}
+.hw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:30px}
+.hw div{border-top:2px solid var(--ink);padding-top:12px}
+.hw h3{font-size:16px;margin-bottom:6px}
+.hw p{font-size:15px;color:var(--mut)}
+.sub2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(28px,4vw,48px) clamp(24px,3vw,40px);margin-top:40px}
+.card h3{margin:16px 0 8px}
+.card p{color:var(--mut);font-size:16px}
+.card .k{color:var(--ink);font-weight:700}
+.req{margin-top:36px;display:grid;gap:14px}
+.rq{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7em;gap:16px;align-items:center}
+.rq .lab{font-weight:600}
+.rq .lab small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.trk{position:relative;height:30px;background:var(--band);border-radius:8px}
+.trk i{position:absolute;inset:0 auto 0 0;background:var(--g);border-radius:8px}
+.trk u{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--o)}
+.rq b{font:700 17px var(--mono);text-align:right}
+@media(max-width:700px){.rq{grid-template-columns:1fr 5em}.rq .trk{grid-column:1/-1;grid-row:2}}
+.wide{margin:36px 0 1em}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:32px}
+.lists ul{margin:10px 0 0;padding-left:20px;color:var(--mut)}
+.lists li{margin:6px 0}
+pre{background:var(--band);border:1px solid var(--line);border-radius:12px;padding:18px;font:14px/1.5 var(--mono);overflow-x:auto;margin:0}
+.cite{position:relative;margin-top:24px}
+.copy{position:absolute;top:10px;right:10px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px var(--body);cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 15px var(--body);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.arch{margin-top:16px;background:#0d1216;border-radius:14px;overflow:hidden;min-height:200px;display:grid;place-items:center}
+.arch img{width:100%;height:auto}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font:700 13px var(--mono);color:var(--mut)}
+td.n{font-family:var(--mono);text-align:right}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+/* ---- video design language (Figma "Website · light") ---- */
+h1,h2,h3{font-family:var(--body);font-weight:700;letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.6vw,40px)}
+a{color:var(--nav)}
+nav{background:var(--glass);border-bottom:1px solid var(--gb);box-shadow:0 2px 14px rgba(15,23,42,.06)}
+nav b{font-family:var(--body);font-weight:700}
+nav a{color:var(--mut);font-weight:500}nav a:hover{color:var(--ink)}
+.hero h1 span{color:var(--o)}
+.sub{font-family:var(--body);font-weight:500}
+.btn{font:500 15px var(--body);background:var(--ink)}
+.btn.sec{background:var(--glass);color:var(--ink);border:1px solid var(--gb);box-shadow:var(--shadow)}
+.btn.off{background:var(--sub);color:var(--faint);border:1px solid var(--line)}
+.stats{background:none;border:0;border-radius:0;overflow:visible;gap:16px}
+.stat{background:var(--glass);border:1px solid var(--gb);border-radius:18px;box-shadow:var(--shadow)}
+.stat b{font:700 clamp(30px,3.4vw,38px)/1.1 var(--body);color:var(--ink);letter-spacing:-.01em}
+.sh{display:grid;grid-template-columns:6px 1fr;column-gap:18px;align-items:start}
+.sh>.bar6{grid-row:1/span 3;align-self:stretch;background:var(--c,var(--ink));border-radius:3px}
+.kick{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.chip{display:inline-block;background:var(--c,var(--ink));color:#fff;font:700 11.5px/1 var(--body);letter-spacing:.04em;padding:5px 9px;border-radius:999px;opacity:.95}
+.kick b{font:700 14px var(--body);color:var(--ink)}
+.card{background:var(--glass);border:1px solid var(--gb);border-radius:18px;box-shadow:var(--shadow);padding:12px 12px 18px}
+.card>p,.card>h3,.card>.chip{margin-left:6px;margin-right:6px}
+.card>.chip{margin-top:16px}
+.card h3{margin:10px 6px 8px;font-size:19px}
+.media{border-radius:12px;border:1px solid var(--line)}
+.hw div{border-top:1px solid var(--line)}
+.trk{height:14px;border-radius:7px;background:var(--sub);margin-block:8px}
+.trk i{border-radius:7px}
+.trk u{top:-6px;bottom:-6px;border-left:2px solid var(--ink)}
+.rq b{font:700 17px var(--body)}
+.tabs button{font:500 15px var(--body);background:var(--glass);border:1px solid var(--gb)}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink)}
+.arch{background:#fff;border:1px solid var(--line);border-radius:18px}
+pre{font-family:var(--code);background:var(--sub)}
+th{font:700 12px var(--body);letter-spacing:.04em;text-transform:uppercase}
+td.n{font-family:var(--body)}
+code{font-family:var(--code);font-size:.9em}
+.copy{font:500 14px var(--body)}
+.copy:focus-visible,.btn:focus-visible,nav a:focus-visible,.tabs button:focus-visible{outline:3px solid var(--nav);outline-offset:2px}
+.mission{margin-top:32px}
+.sub2{align-items:start}
+/* hero-centered (2026-12-17): centered hero. Delete this block to restore the left-aligned hero. */
+.hero{text-align:center}
+.hero .pitch{max-width:46ch;margin-inline:auto;text-wrap:balance}
+.hero .btns{justify-content:center}
+.hero .cap{max-width:80ch;margin-inline:auto}
+/* /hero-centered */
+/* btn-icons (2026-12-17): sizing for the icons inside the hero buttons. */
+.btn svg{width:18px;height:18px;flex:none}
+.btn:has(svg){padding-left:15px}
+/* /btn-icons */
+/* name-links (2026-12-17): LinkedIn links on the team's names. */
+.authors a{color:var(--nav);text-decoration:none}
+.authors a:hover{text-decoration:underline}
+/* /name-links */
+/* author-order (2026-12-17): small note under the hero affiliation line. */
+.authors .order{color:var(--faint);font-size:13px;margin-top:4px}
+/* /author-order */
+/* author-marks (2026-12-18): superscript 1 (CMU) and * (alphabetical order) on the hero authors. */
+.authors sup{font-size:.68em;line-height:0;vertical-align:.55em;margin-left:1px;color:var(--mut)}
+.authors .aff sup,.authors .order sup{margin:0 2px 0 0;color:inherit}
+/* /author-marks */
+/* nav-fit (2026-12-18): on narrow screens keep "HUMAN" from shrinking under the links; the row scrolls sideways if it still does not fit. */
+nav b{flex:none}
+nav .w{scrollbar-width:none}nav .w::-webkit-scrollbar{display:none}
+@media(max-width:600px){nav .w{gap:16px}nav a{font-size:14px}}
+/* /nav-fit */
+/* teaser (2026-12-18): short abstract under the hero pitch. */
+.hero .pitch{font-weight:700;font-size:clamp(26px,3.2vw,34px);letter-spacing:-.01em}
+.teaser{font-size:17px;color:var(--mut);max-width:58ch;margin:12px auto 0;text-wrap:balance}
+/* /teaser */
+/* layout-pass (2026-12-18): page-wide layout fixes. Delete this block to undo all of them. */
+.sub2{display:block;columns:2 420px;column-gap:clamp(24px,3vw,40px)}
+.sub2>.card{break-inside:avoid;margin-bottom:clamp(24px,3vw,40px)}
+h2{max-width:36ch;text-wrap:balance}
+.stat{text-align:center}
+footer a{color:var(--ink);font-weight:500;text-decoration:none}footer a:hover{text-decoration:underline}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:16px 10px}.stat span{font-size:13px}}
+/* /layout-pass */
+/* research-restructure (2026-12-19) */
+.stat b small{font-size:.42em;font-weight:500;color:var(--mut);margin-left:6px;letter-spacing:0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:32px}
+.feat>div{background:var(--glass);border:1px solid var(--gb);border-top:4px solid var(--c,var(--ink));border-radius:18px;box-shadow:var(--shadow);padding:18px 20px}
+.feat h3{font-size:18px;margin-bottom:6px}
+.feat p{font-size:15px;color:var(--mut)}
+.idea{margin-top:64px}
+.idea h3{font-size:clamp(22px,2.6vw,28px);max-width:36ch;text-wrap:balance}
+.idea+.two{margin-top:24px}
+.txt p{color:var(--mut)}
+.txt p+p{margin-top:12px}
+.txt p.k{color:var(--ink);font-weight:700}
+details summary{cursor:pointer;font:600 16px var(--body);color:var(--ink)}
+.sysd{margin-top:56px;border-top:1px solid var(--line);padding-top:16px}
+.sysd summary{font-size:18px;padding:6px 0}
+.rq b{line-height:1.15}
+.rq b small{display:block;font:500 13px var(--body);color:var(--mut)}
+@media(min-width:701px){.rq{grid-template-columns:minmax(0,19em) minmax(0,1fr) 4.5em}}
+.wm td small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
+.wm td:nth-child(n+2){font-weight:700;white-space:nowrap}
+.wm td:nth-child(2){color:var(--mut)}
+.ba4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:28px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut);margin-top:14px}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.ack{color:var(--mut);max-width:72ch;margin-top:12px}
+.sub2>.card.span{column-span:all;padding:16px 20px 20px}
+.sub2>.card.span p{max-width:80ch}
+@media(min-width:820px){.hero .stats,.feat{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:520px) and (max-width:819px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* /research-restructure */
+/* method-layers (2026-12-20) */
+.idea p.intro{color:var(--mut);max-width:72ch;margin-top:10px}
+.grp{font:700 18px var(--body);color:var(--ink);margin:40px 0 0}
+.grp+.sub2{margin-top:16px}
+/* /method-layers */
+/* limits-short (2026-12-20) */
+#discussion .lists{max-width:72ch}
+/* /limits-short */
+/* limits-insight (2026-12-20) */
+#discussion .lists li{margin:14px 0}
+#discussion .lists li b{color:var(--ink)}
+@media(min-width:820px){#discussion .lists{max-width:none}#discussion .lists ul{columns:2;column-gap:56px}#discussion .lists li{break-inside:avoid;margin:0 0 18px}}
+/* /limits-insight */
+/* discussion-insight (2026-12-20) */
+#discussion .insight{margin-top:32px;background:var(--band);border:1px solid var(--line);border-left:3px solid var(--agt,var(--ink));border-radius:12px;padding:14px 18px}
+#discussion .insight p{margin:0;color:var(--mut)}
+#discussion .insight b{color:var(--ink)}
+#discussion .insight .star{color:var(--agt,var(--ink));font-weight:800}
+/* /discussion-insight */
+/* karan-edits (2026-12-20): one overview diagram in Method, subsystem diagrams folded into System details, footnote under the hero stats. */
+.ovfig{margin:16px 0 0}
+details.sysd>summary{list-style:none;display:flex;align-items:center;gap:10px}
+details.sysd>summary::-webkit-details-marker{display:none}
+details.sysd>summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sub);font-weight:700}
+details.sysd[open]>summary::before{content:"\2212"}
+details.sysd h4{font:700 17px var(--body);margin:28px 0 0}
+/* /karan-edits */
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <b>HUMAN</b>
+  <a href="#overview">Overview</a>
+  <a href="#method">Method</a>
+  <a href="#results">Results</a>
+  <a href="#analysis">Analysis</a>
+  <a href="#discussion">Discussion</a>
+</div></nav>
+
+<header class="hero w" id="top">
+  <h1>HU<span>MAN</span></h1>
+  <p class="sub">Humanoid mUlti-story loco-Manipulation And Navigation in human spaces</p>
+  <p class="pitch">One instruction. Any floor.</p>
+  <p class="teaser">General-purpose humanoids need to move through human spaces the way we do. HUMAN is an agentic framework that turns one sentence into a multi-floor mission: walk to the elevator, press the buttons, ride, and recover from failures along the way.</p>
+  <div class="authors">
+    <a href="https://www.linkedin.com/in/a-kushal/" target="_blank" rel="noopener noreferrer">Kushal Agarwal</a><sup>1*</sup> · <a href="https://www.linkedin.com/in/karankhannai3/" target="_blank" rel="noopener noreferrer">Karan Khanna</a><sup>1*</sup> · <a href="https://www.linkedin.com/in/tingxuan-leng/" target="_blank" rel="noopener noreferrer">Tingxuan Leng</a><sup>1*</sup> · <a href="https://www.linkedin.com/in/jinyao-zhou-a4422336a/" target="_blank" rel="noopener noreferrer">Jinyao Zhou</a><sup>1*</sup>
+    <div class="aff"><sup>1</sup>Carnegie Mellon University, Robotics Institute</div>
+    <div class="order"><sup>*</sup>Authors listed in alphabetical order by last name.</div>
+  </div>
+  <div class="btns">
+    <a class="btn" href="#run"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.3v7.4l6-3.7z" fill="currentColor"/></svg>Watch the full run</a>
+    <a class="btn sec" href="#rides"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.3v7.4l6-3.7z" fill="currentColor"/></svg>Four rides in a row</a>
+    <span class="btn off"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round" d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>Paper (soon)</span>
+    <span class="btn off"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code (soon)</span>
+    <a class="btn sec" href="#cite"><svg viewBox="2 2 20 20" aria-hidden="true"><path fill="currentColor" d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>BibTeX</a>
+  </div>
+  <div class="herovid" id="run"><video poster="media/demo_v17_poster.jpg" controls autoplay muted playsinline preload="metadata" aria-label="The full autonomous round trip: freight elevator down to floor 1, elevator 2 back up to floor 2, with live overlays from the run data">
+    <source src="media/demo_v17_av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+    <source src="media/demo_v17_web720.mp4" type="video/mp4">
+  </video></div>
+  <p class="cap">The full round trip with no operator: the freight elevator down to floor 1, then elevator 2 back to floor 2. Overlays come from the robot's own logs.</p>
+  <div class="stats">
+    <div class="stat"><b>87%<small>13/15</small></b><span>elevator rides completed end to end, with no operator</span></div>
+    <div class="stat"><b>92%<small>34/37</small></b><span>runs that recovered from every failure on their own</span></div>
+    <div class="stat"><b>76%<small>13/17</small></b><span>floor buttons hit on the first press</span></div>
+    <div class="stat"><b>88%<small>15/17</small></b><span>floor buttons pressed within four attempts</span></div>
+  </div>
+  <div class="herovid" id="rides"><video poster="media/fvd_rides_v3_poster.jpg" controls muted playsinline preload="none" aria-label="Four freight-elevator rides in a row at three times speed, with the robot's logged state on the map beside the phone footage">
+    <source src="media/fvd_rides_v3_av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+    <source src="media/fvd_rides_v3_720.mp4" type="video/mp4">
+  </video></div>
+  <p class="cap">Four rides in a row: the freight elevator from floor 2 to floor 1 and back, twice, at 3× speed. The panels show each ride's own logs: where the robot is on the map, the floor state, and the agent judging each press.</p>
+</header>
+
+<section class="band" id="overview"><div class="w">
+  <div class="sh"><i class="bar6"></i><div class="kick"><span class="chip">OVERVIEW</span><b>01 / 05</b></div>
+  <h2>A humanoid that navigates through multiple floors.</h2>
+  <p class="lead">Mobile robots in buildings are usually stuck on one floor. A humanoid can move between floors the way people do, but only if a long chain of skills all succeed. HUMAN runs this chain on an off-the-shelf Unitree G1, starting with the elevator: a large language model plans it as a behavior tree of 51 skills and recovers when one fails, an onboard vision-language model finds each button by name, the arm presses it precisely with only the head camera, and one LiDAR map holds both floors. Because every step is a skill the planner composes, other ways between floors, such as stairs, can be added as new skills without changing the rest. Nothing is trained for the task. In a real building, the robot completed 87% of elevator rides (13/15) with no operator.</p></div>
+  <div class="feat">
+    <div style="--c:var(--per)"><h3>No task-specific training</h3><p>No labeled buttons and no fine-tuning: only pretrained models. A new button needs only its name.</p></div>
+    <div style="--c:var(--man)"><h3>No wrist camera</h3><p>Precise presses with only the head camera, which tracks both the button and the real gripper.</p></div>
+    <div style="--c:var(--elv)"><h3>Perception fully onboard</h3><p>All perception and control run on the robot. Only planning calls a cloud LLM.</p></div>
+    <div style="--c:var(--agt)"><h3>Recovers on its own</h3><p>An LLM agent reads each failure and picks a retry, a new stance or a call for help.</p></div>
+  </div>
+  <figure class="mission">
+    <div class="media"><video src="media/mission.mp4" poster="media/mission.jpg" muted loop playsinline preload="none" aria-label="Animation of the mission across two floors"></video></div>
+    <figcaption class="cap">The task, from one typed instruction to a goal on another floor. Each floor is mapped once beforehand.</figcaption>
+  </figure>
+  <figure class="wide"><div class="media light" style="aspect-ratio:21/9"><img loading="lazy" decoding="async" src="media/g1_delivery.jpg" alt="The G1 carrying a delivery bag at the elevator call panel"></div><figcaption class="cap">A delivery run: the G1 at the hall call panel with a bag on its back.</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="method"><div class="w">
+  <div class="sh"><i class="bar6"></i><div class="kick"><span class="chip">METHOD</span><b>02 / 05</b></div>
+  <h2>Robot skills as tools for an LLM agent.</h2>
+  <p class="lead">HUMAN splits the mission between neural and symbolic parts. Large language models plan the mission and decide how to recover from failures, and a vision-language model finds the buttons. A symbolic layer holds the structure: an orchestrator runs the plan as a behavior tree, a validator checks every skill call against its contract, and 51 skills wrap the robot's functions for seeing, pressing, localizing and walking.</p></div>
+
+  <figure class="ovfig"><div class="arch"><img loading="lazy" decoding="async" src="media/arch1_light.png" alt="System overview: operator, LLM and monitoring above the onboard stack and the robot."></div><figcaption class="cap">System overview: the operator, the LLM and monitoring above the onboard stack and the robot. Diagrams of each subsystem are under System details at the end of this section.</figcaption></figure>
+
+  <div class="idea"><div class="kick"><span class="chip" style="--c:var(--agt)">ORCHESTRATOR</span><b>Plans and runs the mission</b></div>
+  <h3>An LLM writes the behavior tree; the orchestrator runs it.</h3></div>
+  <div class="two">
+    <div class="txt">
+      <p>The planner receives the typed instruction, the contracts of all 51 skills and the named places of the map, and writes the mission as an XML behavior tree.</p>
+      <p>Before the robot moves, a validator checks every node against its skill's contract and returns any errors to the planner, for up to three tries. The orchestrator then runs the tree at 10 Hz on the robot.</p>
+      <p class="k">A known task is planned in 6.7 s.</p>
+    </div>
+    <figure><div class="scroll"><table class="stack" id="skills"><thead><tr><th>Skill group</th><th>Skills</th><th>Examples</th></tr></thead><tbody></tbody></table></div><figcaption class="cap">The 51 skills the planner can call, by group.</figcaption></figure>
+  </div>
+
+  <div class="idea"><div class="kick"><span class="chip" style="--c:var(--agt)">AGENT</span><b>Handles what goes wrong</b></div>
+  <h3>When a skill fails, an LLM agent decides what to do next.</h3></div>
+  <div class="two">
+    <figure><div class="media light"><img loading="lazy" decoding="async" src="media/press_ui.jpg" alt="The G1 pressing the floor 1 button, with the run view showing the agent judging the press"></div><figcaption class="cap">The run view during a press: the current skill, the door state, and the agent judging the press.</figcaption></figure>
+    <div class="txt">
+      <p>A failed skill returns a report. The agent reads it together with the camera frames and the robot state, and makes one decision: retry, reposition, switch arms, ask the operator or abort.</p>
+      <p>Other LLM sessions judge each press from frames before, during and after it, check the robot's stance before a reach, and ask the operator to confirm a step when needed.</p>
+      <p class="k">92% of runs recovered from every failure on their own (34/37).</p>
+    </div>
+  </div>
+
+  <div class="idea"><div class="kick"><span class="chip">SKILLS</span><b>Act on the robot</b></div>
+  <h3>Skills wrap the robot's functions.</h3>
+  <p class="intro">Each skill wraps one robot function, such as grounding a button, moving the arm or checking the door, behind a contract the planner reads. Apart from the agent's own skills, all of them run on the robot.</p></div>
+
+  <h4 class="grp">Find and press any button, without a wrist camera</h4>
+  <div class="sub2">
+    <article class="card">
+      <div class="media"><video src="media/perception.mp4" poster="media/perception.jpg" muted loop playsinline preload="none" aria-label="VLM grounding the floor button, then EdgeTAM tracking it"></video></div>
+      <span class="chip" style="--c:var(--per)">PERCEPTION</span>
+      <h3>Name a button, get its pose</h3>
+      <p>Cosmos-Reason2-8B on a Jetson Thor boxes a named button, such as floor_2. EdgeTAM tracks the box every frame, and depth and a Kalman filter give a steady 3D pose. <span class="k">100% of held-out queries boxed correctly (51/51), in 1.72 s each.</span></p>
+      <div class="media light" style="margin-top:16px"><img loading="lazy" decoding="async" src="media/grounding.jpg" alt="Boxes from the VLM on cabin floor buttons and hall call buttons"></div>
+      <p class="cap">Boxes on cabin buttons (left) and hall call buttons (right).</p>
+    </article>
+    <article class="card">
+      <div class="media"><video src="media/press.mp4" poster="media/press.jpg" muted loop playsinline preload="none" aria-label="The G1 pressing a button, shown with real joint angles and the head depth camera"></video></div>
+      <span class="chip" style="--c:var(--man)">MANIPULATION</span>
+      <h3>Reach, then press straight in</h3>
+      <p>The arm stops 10 cm in front of the button, then presses straight in along its normal, re-planning if the button pose moves. With no camera on the hand, FoundationPose finds the real gripper in the head-camera image and corrects the arm's kinematics. <span class="k">88% of floor buttons pressed within four attempts (15/17).</span></p>
+    </article>
+  </div>
+
+  <h4 class="grp">Stay localized across floors</h4>
+  <div class="sub2">
+    <article class="card">
+      <div class="media"><video src="media/mapping.mp4" poster="media/mapping.jpg" muted loop playsinline preload="none" aria-label="Orbiting renders of the two-floor LiDAR map"></video></div>
+      <span class="chip" style="--c:var(--elv)">LOCALIZATION</span>
+      <h3>One map, both floors</h3>
+      <p>Elevator-LIO keeps tracking while the cabin walls move with the robot. Outside the cabin, GICP matches recent scans to one prior map of every floor once a second; on exit, the pose snaps to the arrival floor. <span class="k">Relocalized on the new floor after 100% of rides (30/30).</span></p>
+    </article>
+    <article class="card">
+      <div class="media"><video src="media/navigation.mp4" poster="media/navigation.jpg" muted loop playsinline preload="none" aria-label="The G1 walking beside its local planner view"></video></div>
+      <span class="chip" style="--c:var(--nav)">NAVIGATION</span>
+      <h3>A humanoid treated as a holonomic base</h3>
+      <p>A route planner and a local planner drive the robot as a holonomic base: it walks forward, sideways and turns at once, instead of turning in place and then walking. <span class="k">Mean stop error at the goal: 4.9 cm (16 goals).</span></p>
+    </article>
+    <article class="card span">
+      <span class="chip" style="--c:var(--elv)">ELEVATOR</span>
+      <h3>The door and the floor, from LiDAR</h3>
+      <p>The door is open when enough LiDAR points appear in the doorway area of the map; the floor comes from the localized height. No camera, so lighting and the network do not matter. <span class="k">Door state 100% correct (56/56), floor 97% (29/30).</span></p>
+    </article>
+  </div>
+
+  <details class="sysd"><summary>System details: subsystem diagrams, robot, sensors and compute</summary>
+    <h4>Subsystem diagrams</h4>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <figure><div class="arch"><img loading="lazy" decoding="async" id="archimg" src="media/arch2_light.png" alt=""></div><figcaption class="cap" id="archcap"></figcaption></figure>
+    <h4>Robot, sensors and compute</h4>
+    <div class="two">
+      <figure><div class="media light"><img loading="lazy" decoding="async" src="media/g1_elevator.jpg" alt="The G1 standing at the elevator doors"></div><figcaption class="cap">Waiting at the elevator doors.</figcaption></figure>
+      <div class="hw">
+        <div><h3>Robot</h3><p>Unitree G1 EDU, 35 kg, 1.32 m, 29 degrees of freedom, Dex1-1 parallel grippers, wrist E-stop.</p></div>
+        <div><h3>Sensors</h3><p>Built-in Livox Mid-360 LiDAR with IMU. RealSense D435i on our printed head mount, angled 20° down. No camera on the wrists.</p></div>
+        <div><h3>Jetson Thor</h3><p>Vision-language model inference.</p></div>
+        <div><h3>Jetson Orin NX</h3><p>Camera driver, EdgeTAM tracking, gripper pose estimation.</p></div>
+        <div><h3>Intel NUC</h3><p>Robot interface, SLAM, navigation, door state, arm planning and visual servoing, orchestrator.</p></div>
+        <div><h3>Cloud</h3><p>Claude Opus writes the behavior tree and answers the agent's questions. Perception and control do not depend on it.</p></div>
+      </div>
+    </div>
+  </details>
+</div></section>
+
+<section class="band" id="results"><div class="w">
+  <div class="sh"><i class="bar6"></i><div class="kick"><span class="chip">RESULTS</span><b>03 / 05</b></div>
+  <h2>Measured end to end, in real buildings.</h2>
+  <p class="lead">We ran the full mission in two university buildings, Newell-Simon Hall and the Robotics Innovation Center. The numbers below come from the evaluation in one of them, a building with two elevators: one typed instruction, a goal on another floor, and no operator. The first row is the whole mission; the others score each step of the chain on its own, so it is clear which steps still fail. All numbers come from the robot's own run logs.</p></div>
+  <div class="req" id="req"></div>
+  <p class="cap">Success rate of each step over the evaluation runs. Button detection is counted per attempt.</p>
+  <div class="stats">
+    <div class="stat"><b>6.7 s</b><span>to plan a known task from the instruction</span></div>
+    <div class="stat"><b>1.72 s</b><span>to find a named button, on the robot</span></div>
+    <div class="stat"><b>4.9 cm</b><span>mean stop error at the goal, over 16 goals</span></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="analysis"><div class="w">
+  <div class="sh"><i class="bar6"></i><div class="kick"><span class="chip">ANALYSIS</span><b>04 / 05</b></div>
+  <h2>What made it work, and where it breaks.</h2>
+  <p class="lead">Six changes made during development each removed a major cause of failure; the table measures each one before and after, on logged runs rather than controlled ablations. Below it, the 58 calls that still failed are broken down by cause, and the agent turned most of them into a new attempt.</p></div>
+  <h3 style="margin-top:40px">Six changes that mattered</h3>
+  <div class="scroll" style="margin-top:14px"><table class="stack wm"><thead><tr><th>Change</th><th>Without</th><th>With</th></tr></thead><tbody>
+    <tr><td>Relocalize after walking out, not in the cabin<small>rides lost to localization</small></td><td>56%<small>5/9</small></td><td>6%<small>4/71</small></td></tr>
+    <tr><td>Gripper pose from the head camera<small>median error, one 35-frame clip</small></td><td>6.5 mm<small>encoders</small></td><td>0.7 mm</td></tr>
+    <tr><td>Reworded grounding prompt<small>call-button F1</small></td><td>37.8%</td><td>88.9%</td></tr>
+    <tr><td>Engine kept in memory, one button per query<small>grounding latency</small></td><td>7.18 s</td><td>1.72 s</td></tr>
+    <tr><td>Integral term near the goal<small>stop error</small></td><td>~19 cm short</td><td>4.9 cm<small>mean, 16 goals</small></td></tr>
+    <tr><td>LazyPRM* arm planner<small>replanning time</small></td><td>190 ms</td><td>16 ms</td></tr>
+  </tbody></table></div>
+  <div class="ba4">
+    <figure><div class="media"><video src="media/ba_door.mp4" poster="media/ba_door.jpg" muted loop playsinline preload="none" aria-label="Before and after: relocalizing in the cabin, then walking out first"></video></div><figcaption class="cap">Relocalize after walking out.</figcaption></figure>
+    <figure><div class="media"><video src="media/ba_gripper.mp4" poster="media/ba_gripper.jpg" muted loop playsinline preload="none" aria-label="Gripper pose from encoders, ICP and FoundationPose"></video></div><figcaption class="cap">Gripper pose: encoders, ICP, FoundationPose.</figcaption></figure>
+    <figure><div class="media"><video src="media/ba_integral.mp4" poster="media/ba_integral.jpg" muted loop playsinline preload="none" aria-label="Before and after: without and with the integral term at the goal"></video></div><figcaption class="cap">Integral term: no more stopping short.</figcaption></figure>
+    <figure><div class="media"><video src="media/ba_retry.mp4" poster="media/ba_retry.jpg" muted loop playsinline preload="none" aria-label="A missed press, then a retry with a shifted aim"></video></div><figcaption class="cap">A miss, then a retry with a shifted aim.</figcaption></figure>
+  </div>
+  <h3 style="margin-top:56px">Where the remaining failures come from</h3>
+  <p class="lead" style="font-size:17px">58 skill or agent calls failed across the evaluation runs. About half came from stance: only a narrow band of positions lets the robot both see and reach the button. The agent turned most failures into a new attempt.</p>
+  <div class="req" id="fail"></div>
+  <p class="lg"><span style="--c:var(--nav)">Stance and walking</span><span style="--c:var(--per)">Perception</span><span style="--c:var(--man)">Manipulation</span><span style="--c:var(--agt)">Agent</span></p>
+</div></section>
+
+<section class="band" id="discussion"><div class="w">
+  <div class="sh"><i class="bar6"></i><div class="kick"><span class="chip">DISCUSSION</span><b>05 / 05</b></div>
+  <h2>Discussion.</h2></div>
+  <div class="insight"><p><b><span class="star" aria-hidden="true">*</span> For robot-use agents, the bottleneck is the skills, not the LLM.</b> Only 6 of the 58 failed calls were the agent's, most likely lost to a weak wireless signal. The hard part is each skill: running it onboard and reliably, and reporting feedback and errors the agent can act on, all within the robot's limited compute.</p></div>
+  <div class="lists"><ul>
+    <li><b>Bipedal navigation precision limits the steps that follow.</b> About half of the failures came from a stance where the button was out of reach or out of view. Choosing the stance from what the arm can reach is the most direct fix.</li>
+    <li><b>Localization assumes the building does not change.</b> A crowd that hides the walls, or a rearranged room, stops it. Filtering out people and updating the map where it no longer matches would keep it working.</li>
+    <li><b>It needs a map made in advance.</b> Each building is mapped once, and its places are named by hand. Agentic navigation with automatic semantic labeling would remove this step.</li>
+    <li><b>The onboard vision model is not yet stable.</b> Asked for a button that is not in view, it still returns a box. A second view, or a check by the agent before pressing, would catch these.</li>
+  </ul></div>
+</div></section>
+
+<section class="band alt" id="citation"><div class="w">
+  <h3>Citation</h3>
+  <div class="cite" id="cite">
+    <button class="copy" id="copy" type="button">Copy</button>
+<pre id="bib">@misc{human2026,
+  title  = {HUMAN: Humanoid Multi-story Loco-Manipulation and Navigation in Human Spaces},
+  author = {Agarwal, Kushal and Khanna, Karan and Leng, Tingxuan and Zhou, Jinyao},
+  year   = {2026}
+}</pre>
+  </div>
+  <h3 style="margin-top:40px">Acknowledgements</h3>
+  <p class="ack">This work was sponsored by FieldAI and carried out in the Master of Science in Robotic Systems Development (MRSD) program at the Carnegie Mellon University Robotics Institute. We thank our advisors, John Dolan, Dimitrios Apostolopoulos and Ji Zhang.</p>
+</div></section>
+
+<footer><div class="w">HUMAN · Carnegie Mellon University, 2026 · <a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const sk=[["Navigation",12,"navigate_to, relocalize_here, slam_healthy"],["Elevator",5,"door_open, inside_cabin, at_floor"],["Perception",5,"ground, button_in_view, button_lit"],["Manipulation",7,"press_button, check_reach, move_arm_to"],["Robot interface",8,"set_mode, release_arms, say"],["Agent",4,"press_judge, manipulation_recovery"],["System",10,"start and check each computer"]];
+  document.querySelector('#skills tbody').innerHTML=sk.map(([g,n,e])=>`<tr><td>${esc(g)}</td><td class="n">${n}</td><td><code>${esc(e)}</code></td></tr>`).join('');
+  const row=(label,note,pct,frac,color)=>`<div class="rq"><div class="lab">${esc(label)}${note?`<small>${esc(note)}</small>`:''}</div><div class="trk"><i style="width:${pct}%${color?`;background:${color}`:''}"></i></div><b>${pct}%${frac?`<small>${esc(frac)}</small>`:''}</b></div>`;
+  const req=[["Elevator rides, end to end",13,15],["Runs recovered from every failure",34,37],["Floor button, first press",13,17],["Floor button, within four presses",15,17],["Button found when in view, cabin",92,0,"per attempt"],["Button found when in view, hall",83,0,"per attempt"],["Floor identified in the cabin",29,30],["Relocalized on the new floor",30,30],["Door state correct",56,56],["Valid paths planned",221,221]];
+  document.getElementById('req').innerHTML=req.map(([l,a,n,note])=>n?row(l,'',Math.round(a/n*100),`${a}/${n}`):row(l,note,a,'')).join('');
+  const fl=[["Arm target out of reach","new stance and retry, 22 of 24",24,"var(--nav)"],["Button in view but not found","",11,"var(--per)"],["Fingertip on the rim, light off","lit on a later press, 5 of 6",8,"var(--man)"],["Agent call got no answer","",6,"var(--agt)"],["Button at the image edge","",5,"var(--nav)"],["Walk timed out","",2,"var(--nav)"],["Other","",2,"var(--man)"]];
+  document.getElementById('fail').innerHTML=fl.map(([l,d,n,c])=>row(l,d,Math.round(n/58*100),`${n}/58`,c)).join('');
+  // Subsystem diagrams only; the overview diagram is shown on its own at the top of Method.
+  const ar=[["Agent loop","Plan, execute, diagnose, decide, learn: the agent keeps what it found for the next run."],["Planner","The LLM planner writes a behavior tree from the skill library; a validator checks every call."],["Manipulation","Button pose to visual servo to MoveToPose, with the IK server and state estimation."],["Perception","Camera frames to a VLM box, EdgeTAM mask, 3D fit and a smoothed button pose."],["Localization","Mapping once per floor, then GICP relocalization every second, paused in the cabin."],["Navigation","Route planner, local planner and path follower over the terrain map."],["Compute","Which computer runs what: Thor, Orin and NUC."]];
+  const tabs=document.getElementById('tabs'),ai=document.getElementById('archimg'),ac=document.getElementById('archcap');
+  tabs.innerHTML=ar.map(([t],i)=>`<button type="button" role="tab" aria-selected="${i?'false':'true'}">${esc(t)}</button>`).join('');
+  let cur=0;
+  const pick=i=>{cur=i;ai.src=`media/arch${i+2}_light.png`;ai.alt=ar[i][1];ac.textContent=ar[i][1];[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i))};
+  [...tabs.children].forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
+  tabs.addEventListener('keydown',e=>{const i=cur;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:ar.length-1))%ar.length;pick(n);tabs.children[n].focus()}});
+  pick(0);
+  const cp=document.getElementById('copy');
+  cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('bib').textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select and copy'}setTimeout(()=>cp.textContent='Copy',2000)});
+  // Phone layout labels for the stacked tables, from each column's header.
+  for(const t of document.querySelectorAll('table.stack'))for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=t.rows[0].cells[i].textContent);
+  // Looping clips play only while on screen; reduced motion gets controls instead.
+  const loops=document.querySelectorAll('video[loop]');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
+  else{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()));loops.forEach(v=>io.observe(v))}
+}
+</script>
+</body>
+</html>
