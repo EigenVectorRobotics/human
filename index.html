@@ -300,7 +300,7 @@ details.sysd h4{font:700 17px var(--body);margin:28px 0 0}
   <div class="feat">
     <div style="--c:var(--per)"><h3>No task-specific training</h3><p>No labeled buttons and no fine-tuning: only pretrained models. A new button needs only its name.</p></div>
     <div style="--c:var(--man)"><h3>No wrist camera</h3><p>Precise presses with only the head camera, which tracks both the button and the real gripper.</p></div>
-    <div style="--c:var(--elv)"><h3>Perception fully onboard</h3><p>All perception and control run on the robot. Only planning calls a cloud LLM.</p></div>
+    <div style="--c:var(--elv)"><h3>Perception fully onboard</h3><p>Perception and control run on the robot. Only the LLM agent uses the cloud.</p></div>
     <div style="--c:var(--agt)"><h3>Recovers on its own</h3><p>An LLM agent reads each failure and picks a retry, a new stance or a call for help.</p></div>
   </div>
   <figure class="mission">
@@ -349,7 +349,7 @@ details.sysd h4{font:700 17px var(--body);margin:28px 0 0}
       <div class="media"><video src="media/perception.mp4" poster="media/perception.jpg" muted loop playsinline preload="none" aria-label="VLM grounding the floor button, then EdgeTAM tracking it"></video></div>
       <span class="chip" style="--c:var(--per)">PERCEPTION</span>
       <h3>Name a button, get its pose</h3>
-      <p>Cosmos-Reason2-8B on a Jetson Thor boxes a named button, such as floor_2. EdgeTAM tracks the box every frame, and depth and a Kalman filter give a steady 3D pose. <span class="k">100% of held-out queries boxed correctly (51/51), in 1.72 s each.</span></p>
+      <p>Cosmos-Reason2-8B on a Jetson Thor boxes a named button, such as floor_2. EdgeTAM tracks the box every frame, and depth and a Kalman filter give a steady 3D pose. <span class="k">In an offline test on held-out images of one elevator, 100% of queries were boxed correctly (51/51), in 1.72 s each.</span></p>
       <div class="media light" style="margin-top:16px"><img loading="lazy" decoding="async" src="media/grounding.jpg" alt="Boxes from the VLM on cabin floor buttons and hall call buttons"></div>
       <p class="cap">Boxes on cabin buttons (left) and hall call buttons (right).</p>
     </article>
@@ -367,7 +367,7 @@ details.sysd h4{font:700 17px var(--body);margin:28px 0 0}
       <div class="media"><video src="media/mapping.mp4" poster="media/mapping.jpg" muted loop playsinline preload="none" aria-label="Orbiting renders of the two-floor LiDAR map"></video></div>
       <span class="chip" style="--c:var(--elv)">LOCALIZATION</span>
       <h3>One map, both floors</h3>
-      <p>Elevator-LIO keeps tracking while the cabin walls move with the robot. Outside the cabin, GICP matches recent scans to one prior map of every floor once a second; on exit, the pose snaps to the arrival floor. <span class="k">Relocalized on the new floor after 100% of rides (30/30).</span></p>
+      <p>Elevator-LIO keeps tracking while the cabin walls move with the robot. Outside the cabin, GICP matches recent scans to one prior map of every floor once a second; on exit, the pose snaps to the arrival floor. <span class="k">Localization held through 94% of rides (67/71).</span></p>
     </article>
     <article class="card">
       <div class="media"><video src="media/navigation.mp4" poster="media/navigation.jpg" muted loop playsinline preload="none" aria-label="The G1 walking beside its local planner view"></video></div>
@@ -406,7 +406,7 @@ details.sysd h4{font:700 17px var(--body);margin:28px 0 0}
   <h2>Measured end to end, in real buildings.</h2>
   <p class="lead">We ran the full mission in two university buildings, Newell-Simon Hall and the Robotics Innovation Center. The numbers below come from the evaluation in one of them, a building with two elevators: one typed instruction, a goal on another floor, and no operator. The first row is the whole mission; the others score each step of the chain on its own, so it is clear which steps still fail. All numbers come from the robot's own run logs.</p></div>
   <div class="req" id="req"></div>
-  <p class="cap">Success rate of each step over the evaluation runs. Button detection is counted per attempt.</p>
+  <p class="cap">Success rate of each step over the evaluation runs. Button detection is counted per skill call, over all logged tests; localization is counted over 71 logged rides.</p>
   <div class="stats">
     <div class="stat"><b>6.7 s</b><span>to plan a known task from the instruction</span></div>
     <div class="stat"><b>1.72 s</b><span>to find a named button, on the robot</span></div>
@@ -473,8 +473,8 @@ details.sysd h4{font:700 17px var(--body);margin:28px 0 0}
   const sk=[["Navigation",12,"navigate_to, relocalize_here, slam_healthy"],["Elevator",5,"door_open, inside_cabin, at_floor"],["Perception",5,"ground, button_in_view, button_lit"],["Manipulation",7,"press_button, check_reach, move_arm_to"],["Robot interface",8,"set_mode, release_arms, say"],["Agent",4,"press_judge, manipulation_recovery"],["System",10,"start and check each computer"]];
   document.querySelector('#skills tbody').innerHTML=sk.map(([g,n,e])=>`<tr><td>${esc(g)}</td><td class="n">${n}</td><td><code>${esc(e)}</code></td></tr>`).join('');
   const row=(label,note,pct,frac,color)=>`<div class="rq"><div class="lab">${esc(label)}${note?`<small>${esc(note)}</small>`:''}</div><div class="trk"><i style="width:${pct}%${color?`;background:${color}`:''}"></i></div><b>${pct}%${frac?`<small>${esc(frac)}</small>`:''}</b></div>`;
-  const req=[["Elevator rides, end to end",13,15],["Runs recovered from every failure",34,37],["Floor button, first press",13,17],["Floor button, within four presses",15,17],["Button found when in view, cabin",92,0,"per attempt"],["Button found when in view, hall",83,0,"per attempt"],["Floor identified in the cabin",29,30],["Relocalized on the new floor",30,30],["Door state correct",56,56],["Valid paths planned",221,221]];
-  document.getElementById('req').innerHTML=req.map(([l,a,n,note])=>n?row(l,'',Math.round(a/n*100),`${a}/${n}`):row(l,note,a,'')).join('');
+  const req=[["Elevator rides, end to end",13,15],["Runs recovered from every failure",34,37],["Floor button, first press",13,17],["Floor button, within four presses",15,17],["Button found when in view, cabin",180,184,"per call"],["Button found when in view, hall",273,301,"per call"],["Floor identified in the cabin",29,30],["Localization held through the ride",67,71],["Door state correct",56,56],["Valid paths planned",221,221]];
+  document.getElementById('req').innerHTML=req.map(([l,a,n,note])=>n?row(l,note,Math.round(a/n*100),`${a}/${n}`):row(l,note,a,'')).join('');
   const fl=[["Arm target out of reach","new stance and retry, 22 of 24",24,"var(--nav)"],["Button in view but not found","",11,"var(--per)"],["Fingertip on the rim, light off","lit on a later press, 5 of 6",8,"var(--man)"],["Agent call got no answer","",6,"var(--agt)"],["Button at the image edge","",5,"var(--nav)"],["Walk timed out","",2,"var(--nav)"],["Other","",2,"var(--man)"]];
   document.getElementById('fail').innerHTML=fl.map(([l,d,n,c])=>row(l,d,Math.round(n/58*100),`${n}/58`,c)).join('');
   // Subsystem diagrams only; the overview diagram is shown on its own at the top of Method.
